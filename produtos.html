@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Richil Bag Store - Coleções</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Jost:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+
+    <!-- Link CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+
+<body>
+
+    <!-- Purchase Action Modal -->
+    <div class="action-modal-overlay" id="action-overlay"></div>
+    <div class="action-modal" id="action-modal">
+        <i class="ph ph-check-circle" style="font-size: 3.5rem; color: var(--c-primary);"></i>
+        <h3 style="margin-top: 1rem; font-size: 1.5rem;">Adicionado com Sucesso!</h3>
+        <p style="color: #666; margin-top: 0.5rem;">O que você deseja fazer agora?</p>
+        <div class="modal-btns">
+            <button class="btn btn-primary" id="btn-go-to-cart">Ver minha Sacola</button>
+            <button class="btn btn-outline" id="btn-continue">Continuar Comprando</button>
+        </div>
+    </div>
+
+    <!-- Cart Overlay & Sidebar -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <aside class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h3>Minha Sacola</h3>
+            <button class="close-cart"><i class="ph ph-x"></i></button>
+        </div>
+        <div class="cart-items-list">
+            <div class="empty-cart-msg">
+                <i class="ph ph-shopping-bag-open" style="font-size: 3rem; opacity: 0.3;"></i>
+                <p>Sua sacola está vazia.</p>
+                <a href="#" class="close-cart link-editorial"
+                    style="font-size: 1rem; margin-top: 1rem; display: block; text-align: center;">Escolher bolsas</a>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <p style="margin-bottom: 1rem; display: flex; justify-content: space-between;"><strong>Total:</strong>
+                <span>R$ 0,00</span>
+            </p>
+            <a href="https://wa.me/5595981075842" class="btn btn-primary" style="width: 100%;">Finalizar pelo
+                WhatsApp</a>
+        </div>
+    </aside>
+
+    <!-- Header (Pill Style) -->
+    <header class="navbar scrolled" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="imagem do site/Design_sem_nome-removebg-preview.png" alt="Richil Logo" class="logo-img">
+                Richil Bag Store
+            </a>
+
+            <nav class="nav-pill">
+                <a href="index.html" class="nav-link">Início</a>
+                <a href="index.html#about" class="nav-link">A Marca</a>
+                <a href="#" class="nav-link">Produtos</a>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="#" class="cart-icon" aria-label="Carrinho de Compras">
+                    <i class="ph ph-shopping-bag"></i>
+                    <span class="cart-count">0</span>
+                </a>
+                <a href="https://wa.me/5595981075842" target="_blank" class="btn btn-primary nav-cta">
+                    <i class="ph ph-whatsapp-logo"></i> 📲
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Small Section Hero -->
+    <section class="hero-small">
+        <div class="hero-bg-wrapper" id="hero-bg">
+            <img src="imagem do site/Captura de tela 2026-03-27 161205.png" class="hero-bg-img" alt="Background">
+            <div class="hero-overlay" style="background: rgba(0,0,0,0.6);"></div>
+        </div>
+        <div class="hero-content-center">
+            <h1 class="hero-main-title reveal-up blur-reveal" style="font-size: clamp(2.5rem, 6vw, 4.5rem);">Nossas
+                <em>Bolsas</em></h1>
+            <p class="hero-desc reveal-up blur-reveal" style="transition-delay: 0.1s">A coleção que você ama, completa e
+                exclusiva.</p>
+        </div>
+    </section>
+
+    <!-- Catalog Section: High-End Grid with ALL bags -->
+    <section class="catalog-premium section-padding" id="catalog">
+        <div class="container">
+
+            <!-- Redesigned Filter Section (WOW FACTOR) -->
+            <div class="filter-sections-wrapper reveal-up">
+                
+                <!-- Filter by Size -->
+                <div style="width: 100%;">
+                    <h3 class="filter-group-label">Filtrar por Tamanho</h3>
+                    <div class="filter-bar">
+                        <button class="filter-chip active" data-type="size" data-filter="all"><i class="ph ph-squares-four"></i> Todas</button>
+                        <button class="filter-chip" data-type="size" data-filter="grande"><i class="ph ph-arrows-out"></i> Grandes</button>
+                        <button class="filter-chip" data-type="size" data-filter="media"><i class="ph ph-selection"></i> Médias</button>
+                        <button class="filter-chip" data-type="size" data-filter="pequena"><i class="ph ph-arrows-in"></i> Pequenas</button>
+                    </div>
+                </div>
+
+                <!-- Filter by Price (NEW) -->
+                <div style="width: 100%;">
+                    <h3 class="filter-group-label">Filtrar por Faixa de Preço</h3>
+                    <div class="filter-bar">
+                        <button class="filter-chip active" data-type="price" data-filter="all"><i class="ph ph-currency-circle-dollar"></i> Qualquer Preço</button>
+                        <button class="filter-chip" data-type="price" data-filter="low"><i class="ph ph-tag"></i> Até R$ 150</button>
+                        <button class="filter-chip" data-type="price" data-filter="mid"><i class="ph ph-tags"></i> R$ 150 - R$ 300</button>
+                        <button class="filter-chip" data-type="price" data-filter="high"><i class="ph ph-crown"></i> Acima de R$ 300</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="premium-grid" style="margin-top: 0;">
+                <!-- Product 1 -->
+                <article class="premium-card reveal-up" data-category="media" data-price-range="low">
+                    <div class="card-image-box product-image-wrapper">
+                        <img src="imagen do productos/Captura de tela 2026-03-27 151422.png" alt="Bolsa Richil"
+                            class="img-fluid product-actual-img">
+                        <div class="card-overlay">
+                            <button class="btn btn-white buy-btn">Quero essa Bolsa <i class="ph ph-heart"></i></button>
+                        </div>
+                    </div>
+                    <div class="card-info">
+                        <div class="card-header">
+                            <h3>Lumière Classic</h3>
+                        </div>
+                        <p class="color-desc">Tamanho Médio • Prática</p>
+                        <p class="price-tag">R$ 1,00</p>
+                    </div>
+                </article>
+
+                <!-- Product 2 -->
+                <article class="premium-card reveal-up" data-category="grande" data-price-range="mid" style="transition-delay: 0.1s">
+                    <div class="card-image-box product-image-wrapper">
+                        <img src="imagen do productos/Captura de tela 2026-03-27 151433.png" alt="Bolsa Richil"
+                            class="img-fluid product-actual-img">
+                        <div class="card-overlay">
+                            <button class="btn btn-white buy-btn">Quero essa Bolsa <i class="ph ph-heart"></i></button>
+                        </div>
+                    </div>
+                    <div class="card-info">
+                        <div class="card-header">
+                            <h3>Tote Elegance</h3>
+                        </div>
+                        <p class="color-desc">Tamanho Grande • Trabalho</p>
+                        <p class="price-tag">R$ 1,00</p>
+                    </div>
+                </article>
+
+                <!-- Product 3 -->
+                <article class="premium-card reveal-up" data-category="pequena" data-price-range="low" style="transition-delay: 0.2s">
+                    <div class="card-image-box product-image-wrapper">
+                        <img src="imagen do productos/Captura de tela 2026-03-27 151446.png" alt="Bolsa Richil"
+                            class="img-fluid product-actual-img">
+                        <div class="card-overlay">
+                            <button class="btn btn-white buy-btn">Quero essa Bolsa <i class="ph ph-heart"></i></button>
+                        </div>
+                    </div>
+                    <div class="card-info">
+                        <div class="card-header">
+                            <h3>Black Mini Bag</h3>
+                        </div>
+                        <p class="color-desc">Tamanho Pequeno • Clássica</p>
+                        <p class="price-tag">R$ 1,00</p>
+                    </div>
+                </article>
+
+                <!-- Product 4 -->
+                <article class="premium-card reveal-up" data-category="pequena" data-price-range="high">
+                    <div class="card-image-box product-image-wrapper">
+                        <img src="imagen do productos/Captura de tela 2026-03-27 151452.png" alt="Bolsa Richil"
+                            class="img-fluid product-actual-img">
+                        <div class="card-overlay">
+                            <button class="btn btn-white buy-btn">Quero essa Bolsa <i class="ph ph-heart"></i></button>
+                        </div>
+                    </div>
+                    <div class="card-info">
+                        <div class="card-header">
+                            <h3>Garnet Mini</h3>
+                        </div>
+                        <p class="color-desc">Tamanho Pequeno • Social</p>
+                        <p class="price-tag">R$ 1,00</p>
+                    </div>
+                </article>
+
+                <!-- Product 5 -->
+                <article class="premium-card reveal-up" data-category="grande" data-price-range="high" style="transition-delay: 0.1s">
+                    <div class="card-image-box product-image-wrapper">
+                        <img src="imagen do productos/Captura de tela 2026-03-27 151500.png" alt="Bolsa Richil"
+                            class="img-fluid product-actual-img">
+                        <div class="card-overlay">
+                            <button class="btn btn-white buy-btn">Quero essa Bolsa <i class="ph ph-heart"></i></button>
+                        </div>
+                    </div>
+                    <div class="card-info">
+                        <div class="card-header">
+                            <h3>Camel Hobo</h3>
+                        </div>
+                        <p class="color-desc">Tamanho Grande • Conforto</p>
+                        <p class="price-tag">R$ 1,00</p>
+                    </div>
+                </article>
+
+                <!-- Product 6 -->
+                <article class="premium-card reveal-up" data-category="media" data-price-range="mid" style="transition-delay: 0.2s">
+                    <div class="card-image-box product-image-wrapper">
+                        <img src="imagen do productos/Captura de tela 2026-03-27 151517.png" alt="Bolsa Richil"
+                            class="img-fluid product-actual-img">
+                        <div class="card-overlay">
+                            <button class="btn btn-white buy-btn">Quero essa Bolsa <i class="ph ph-heart"></i></button>
+                        </div>
+                    </div>
+                    <div class="card-info">
+                        <div class="card-header">
+                            <h3>Handle Chic</h3>
+                        </div>
+                        <p class="color-desc">Tamanho Médio • Elegante</p>
+                        <p class="price-tag">R$ 1,00</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section (REPEATED FOR CONSISTENCY) -->
+    <section class="benefits-section section-padding">
+        <div class="container benefits-grid">
+            <div class="benefit-item reveal-up">
+                <i class="ph ph-truck"></i>
+                <h3>Envio Rápido</h3>
+                <p>Receba no conforto da sua casa.</p>
+            </div>
+            <div class="benefit-item reveal-up" style="transition-delay: 0.1s">
+                <i class="ph ph-shield-check"></i>
+                <h3>Compra Segura</h3>
+                <p>Atendimento humano via WhatsApp.</p>
+            </div>
+            <div class="benefit-item reveal-up" style="transition-delay: 0.2s">
+                <i class="ph ph-star"></i>
+                <h3>Satisfação</h3>
+                <p>Clientes que amam e recomendam.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section Map and Links -->
+    <footer class="footer-premium">
+        <!-- Google Maps Embed -->
+        <div class="footer-map-section">
+            <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3656.703290928956!2d-46.68532452370776!3d-23.57946926085526!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce57425b045e1b%3A0xc6cb511979313ac3!2sAv.%20Brg.%20Faria%20Lima%2C%20S%C3%A3o%20Paulo%20-%20SP!5e0!3m2!1spt-BR!2sbr!4v1700000000000!5m2!1spt-BR!2sbr"
+                width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade" class="google-map-embed"></iframe>
+        </div>
+
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="logo footer-logo">
+                    Richil Bag Store
+                </a>
+                <p class="brand-mission">Trazendo estilo e autoestima para a mulher moderna através de acessórios
+                    únicos.</p>
+                <div class="social-links-premium">
+                    <a href="https://www.instagram.com/richil_bag_store/" target="_blank"><i
+                            class="ph ph-instagram-logo"></i></a>
+                    <a href="https://wa.me/5595981075842"><i class="ph ph-whatsapp-logo"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-links">
+                <h4>Navegação</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#about">A Marca</a></li>
+                    <li><a href="produtos.html">Bolsas</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-contact">
+                <h4>Contato</h4>
+                <div class="contact-card">
+                    <i class="ph ph-map-pin"></i>
+                    <div>
+                        <strong>Boa Vista - RR</strong><br>
+                        Enviamos para todo o Brasil.
+                    </div>
+                </div>
+                <div class="contact-card mt-2">
+                    <i class="ph ph-whatsapp-logo"></i>
+                    <div>
+                        <strong>WhatsApp</strong><br>
+                        +55 (95) 98107-5842
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container flex-bottom">
+                <p>&copy; 2026 Richil Bag Store.</p>
+                <div class="legal-links">
+                    <a href="https://www.instagram.com/richil_bag_store/" target="_blank">Instagram</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Link JS -->
+    <script src="js/script.js"></script>
+</body>
+
+</html>
